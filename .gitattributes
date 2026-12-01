@@ -1,0 +1,5 @@
+# Line endings: LF everywhere; Windows scripts and solutions stay CRLF.
+* text=auto eol=lf
+*.sln text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
