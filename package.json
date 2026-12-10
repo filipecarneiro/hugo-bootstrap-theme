@@ -33,7 +33,7 @@
     "bootstrap": "^5.3.9",
     "feather-icons": "^4.29.2",
     "sharp": "^0.35.5",
-    "unlighthouse": "^0.19.1"
+    "unlighthouse": "^0.20.0"
   },
   "overrides": {
     "esbuild": "^0.28.1",
