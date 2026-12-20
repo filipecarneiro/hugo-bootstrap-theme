@@ -329,6 +329,18 @@ opt in. Add this one block to your configuration:
 Build and confirm `public/_headers` exists. To change the headers themselves,
 copy `layouts/index.headers` into your own `layouts/`.
 
+#### Multilingual sites
+
+`_headers` is written once, to the root of the published site, however many
+languages the site has: Netlify and Cloudflare Pages read it only there, and its
+`/*` rule covers every language. A site with one domain per language (a
+`baseURL` in each language) gets one `_headers` in each language's root instead.
+
+Because there is one file, the parameters it reads (`contentSecurityPolicy`,
+`strictTransportSecurity` and the three `crossOrigin*` ones) belong in the
+global `[params]`. Set per language, in `[languages.pt.params]` for instance,
+only one language's values reach the file, and nothing warns you.
+
 #### Changing the Content Security Policy
 
 Set it once, in `params` — **do not** override the
