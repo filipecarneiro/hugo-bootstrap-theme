@@ -15,7 +15,13 @@
 */ -}}
 
 {{- $dest := .Destination -}}
-{{- $res := or (.Page.Resources.GetMatch $dest) (resources.GetMatch $dest) -}}
+{{- /* A remote URL is never a resource, and as a glob it breaks the build on
+       Windows, where the colon in `https:` is not a valid path. */ -}}
+{{- $res := "" -}}
+{{- $u := urls.Parse $dest -}}
+{{- if not (or $u.Scheme $u.Host) -}}
+  {{- $res = or (.Page.Resources.GetMatch $dest) (resources.GetMatch $dest) -}}
+{{- end -}}
 
 {{- /* Widths worth generating: phone, tablet, laptop, the widest the content
        column ever gets, and one for high-density desktop displays. Anything

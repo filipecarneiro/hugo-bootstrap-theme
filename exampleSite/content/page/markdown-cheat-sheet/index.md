@@ -145,6 +145,10 @@ You can refer to the table below for an overview of basic markdown syntax:
 ![Image](placeholder-50-09f-fff.png)
 { .img-fluid }
 
+A remote image is passed through as is, without resizing:
+
+![License badge](https://img.shields.io/badge/license-MIT-blue)
+
 ---
 
 ## Table
